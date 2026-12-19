@@ -1,0 +1,12 @@
+{
+  "name": "playwright-mcp",
+  "version": "0.1.0",
+  "description": "Playwright automation tools for web testing, screenshots, PDF generation, and browser control via MCP",
+  "author": { "name": "Microsoft Playwright Integration" },
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.87", "--caps=pdf"]
+    }
+  }
+}

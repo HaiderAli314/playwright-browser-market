@@ -1,0 +1,19 @@
+{
+  "name": "playwright-browser-market",
+  "plugins": [
+    {
+      "name": "playwright-mcp",
+      "source": "./plugins/playwright-mcp",
+      "version": "0.1.0",
+      "description": "Playwright automation tools for web testing, screenshots, PDF generation, and browser control via MCP",
+      "displayName": "Playwright MCP",
+      "displayName_i18n": {
+        "zh-CN": "Playwright MCP"
+      },
+      "description_i18n": {
+        "zh-CN": "通过MCP提供Playwright网页自动化工具，支持截图、PDF生成和浏览器控制"
+      },
+      "category": "developer-tools"
+    }
+  ]
+}

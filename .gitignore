@@ -1,0 +1,87 @@
+# Development artifacts
+.mimosa/
+**/.mimosa/
+
+# Node.js dependencies
+node_modules/
+**/node_modules/
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Runtime logs
+*.log
+logs/
+**/*.log
+
+# Temporary files
+*.tmp
+*.temp
+**/*.tmp
+**/*.temp
+
+# Browser artifacts
+screenshots/
+**/screenshots/
+*.png
+**/*.png
+*.pdf
+**/*.pdf
+test-results/
+**/test-results/
+
+# Playwright cache and test artifacts
+playwright-report/
+playwright/.cache/
+**/playwright-report/
+**/playwright/.cache/
+
+# Browser profiles
+**/user-data/
+**/Profiles/
+**/Chrome/
+**/Firefox/
+
+# ZCode specific
+installed_plugins.json
+known_marketplaces.json
+**/installed_plugins.json
+**/known_marketplaces.json
+
+# Build outputs
+dist/
+build/
+**/dist/
+**/build/
+
+# IDE files
+.vscode/
+.idea/
+**/.vscode/
+**/.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+**/.DS_Store
+**/Thumbs.db
+
+# Temporary directories
+temp/
+tmp/
+**/temp/
+**/tmp/
+
+# Backup files
+*.bak
+*.backup
+**/*.bak
+**/*.backup
+
+# Development documentation (will be included selectively)
+PHASE-*.md
+**/PHASE-*.md
