@@ -4,7 +4,7 @@
     {
       "name": "playwright-mcp",
       "source": "./plugins/playwright-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Playwright automation tools for web testing, screenshots, PDF generation, and browser control via MCP",
       "displayName": "Playwright MCP",
       "displayName_i18n": {

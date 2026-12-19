@@ -42,12 +42,12 @@ This repository provides a ZCode marketplace for the Playwright MCP plugin, enab
 
 ### 1. Add Marketplace to ZCode
 
-1. Open ZCode settings
-2. Add this repository path as a marketplace source:
-   ```
-   /path/to/playwright-browser-market
-   ```
-3. Save settings and restart ZCode
+1. Open Plugin Marketplace
+2. Select Add → Add plugin marketplace
+3. Enter `HaiderAli314/playwright-browser-market`
+4. Review and acknowledge the third-party marketplace security warning
+5. Add the marketplace
+6. Restart ZCode
 
 ### 2. Install Playwright MCP Plugin
 
@@ -58,10 +58,12 @@ This repository provides a ZCode marketplace for the Playwright MCP plugin, enab
 
 ### 3. Verify Installation
 
-Test the installation with a simple command:
+After installation, you can test the plugin functionality with a simple command:
 ```
 Take a screenshot of https://example.com
 ```
+
+**Note**: Tool discovery is immediate, but browser operations require internet connectivity and may be blocked by some websites.
 
 ## Usage Examples
 
@@ -115,7 +117,7 @@ The Playwright MCP plugin provides powerful browser automation capabilities, but
 - **Local Execution Trust**: ZCode grants third-party plugins limited trust to execute code locally, similar to other marketplace plugins.
 - **Environment Variables**: The plugin inherits the environment variables from the ZCode Agent session.
 - **Browser Automation Risks**: Playwright provides full browser control, which can be used for potentially dangerous operations if misused.
-- **File System Access**: File operations are limited to the ZCode workspace directory.
+- **File System Access**: File and network access limitations may apply depending on system configuration.
 - **Network Access**: The plugin requires internet connectivity for initial browser binary downloads.
 
 **Do not consider this plugin as a secure, sandboxed solution for untrusted web content.** The plugin provides powerful capabilities but should be used with appropriate caution and awareness of the risks associated with browser automation.
@@ -151,21 +153,26 @@ The Playwright MCP plugin provides powerful browser automation capabilities, but
 ### Project Structure
 
 ```
-marketplace/
-├── marketplace.json          # Marketplace configuration
+playwright-browser-market/
+├── README.md
+├── .gitignore
+├── marketplace.json
 └── plugins/
-    └── playwright-mcp/       # Playwright MCP plugin
-        ├── .zcode-plugin/    # Plugin manifest
-        ├── SKILL.md          # Plugin documentation
+    └── playwright-mcp/
+        ├── .zcode-plugin/
+        │   └── plugin.json
+        └── SKILL.md
 ```
 
-### Testing
+### Manual Testing
 
-Run the included test scripts to verify functionality:
-```bash
-cd playwright-mcp
-node final-verification.js
-```
+After installation, test the plugin functionality through ZCode interface:
+
+1. **Tool Discovery**: Check that Playwright MCP tools appear in ZCode
+2. **Browser Operations**: Try basic commands like taking screenshots
+3. **PDF Generation**: Test PDF creation capabilities
+
+**Note**: Some websites may block automated access. Test with multiple URLs if issues occur.
 
 ## Contributing
 
@@ -176,7 +183,7 @@ node final-verification.js
 
 ## License
 
-This project is based on Microsoft Playwright and follows the same license terms.
+This repository currently has no license. This is an independent ZCode marketplace integration that uses Microsoft's official `@playwright/mcp` package. Upstream package licensing is separate from this independent marketplace wrapper.
 
 ## Support
 

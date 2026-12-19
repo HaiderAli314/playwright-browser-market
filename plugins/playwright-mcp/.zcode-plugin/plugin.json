@@ -1,8 +1,8 @@
 {
   "name": "playwright-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Playwright automation tools for web testing, screenshots, PDF generation, and browser control via MCP",
-  "author": { "name": "Microsoft Playwright Integration" },
+  "author": { "name": "HaiderAli314 (ZCode Marketplace Maintainer)" },
   "mcpServers": {
     "playwright": {
       "command": "npx",
