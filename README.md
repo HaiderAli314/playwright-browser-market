@@ -1,158 +1,79 @@
 # Playwright MCP for ZCode
 
-> Microsoft Playwright automation tools for web testing, screenshots, PDF generation, and browser control via Model Context Protocol (MCP)
+> Microsoft Playwright browser automation tools for ZCode through the Model Context Protocol (MCP).
 
-## Overview
+## Release
 
-This repository provides a ZCode marketplace for the Playwright MCP plugin, enabling powerful web automation capabilities through Microsoft Playwright's browser automation tools integrated with ZCode's MCP architecture.
+- ZCode marketplace plugin: **0.1.2**
+- Upstream server: **`@playwright/mcp@0.0.88`**
+- MCP server id: **`playwright`**
+- PDF capability: enabled with **`--caps=pdf`**
 
 ## Features
 
-### Core Browser Operations
-- **Navigation**: Navigate to websites and manage browser history
-- **Browser Management**: Open, close, and manage browser tabs and windows
-- **Window Control**: Resize and position browser windows
+- Browser navigation and tab management
+- Accessibility snapshots and page inspection
+- Screenshots
+- PDF export
+- Form filling, typing, clicking, and selection
+- Browser-side JavaScript evaluation
+- Console and network inspection
+- A bundled ZCode skill with safe, verifiable browser-workflow guidance
 
-### Content Capture
-- **Screenshots**: Capture high-quality screenshots of web pages
-- **PDF Generation**: Generate PDF files from web content
-- **Accessibility Snapshots**: Capture accessibility snapshots for testing
+## Requirements
 
-### Web Interaction
-- **Element Interaction**: Click, hover, and interact with page elements
-- **Form Handling**: Fill forms, select options, and submit data
-- **Text Input**: Type text and simulate keyboard input
-- **File Upload**: Upload files to web applications
+- ZCode with plugin and MCP support
+- Node.js **20 or newer**
+- npm (included with Node.js)
+- Internet access for the initial package and browser downloads
 
-### Advanced Features
-- **JavaScript Execution**: Run custom JavaScript in browser context
-- **Console Access**: Retrieve browser console messages
-- **Network Monitoring**: Monitor and inspect network requests
-- **Wait Conditions**: Wait for specific elements or conditions
+## Install
 
-## Prerequisites
+1. In ZCode, open **Settings → Plugins**.
+2. Use **Add → Add plugin marketplace** and enter `HaiderAli314/playwright-browser-market`.
+3. Review the marketplace source and acknowledge the third-party marketplace warning.
+4. Open the **Personal** marketplace section, find **Playwright MCP**, and install it.
+5. Confirm that the plugin is enabled. Its bundled MCP server is named `playwright`.
 
-- Node.js (v20 or higher)
-- ZCode with MCP support
-- npm (comes with Node.js)
-- Internet connection for initial package download
-- Playwright browser binaries (automatically downloaded on first use)
+When a new marketplace release is published, refresh the marketplace source in ZCode and use the plugin's available update action. Updates apply to new sessions; reload an existing task if needed.
 
-## Installation
+## MCP configuration
 
-### 1. Add Marketplace to ZCode
+The plugin manifest starts the official Microsoft Playwright MCP server with this configuration:
 
-1. Open Plugin Marketplace
-2. Select Add → Add plugin marketplace
-3. Enter `HaiderAli314/playwright-browser-market`
-4. Review and acknowledge the third-party marketplace security warning
-5. Add the marketplace
-6. Restart ZCode
-
-### 2. Install Playwright MCP Plugin
-
-1. Open ZCode marketplace interface
-2. Navigate to the "playwright-browser-market"
-3. Find and install the "Playwright MCP" plugin
-4. Wait for dependencies to install automatically
-
-### 3. Verify Installation
-
-After installation, you can test the plugin functionality with a simple command:
-```
-Take a screenshot of https://example.com
+```json
+{
+  "command": "npx",
+  "args": ["-y", "@playwright/mcp@0.0.88", "--caps=pdf"]
+}
 ```
 
-**Note**: Tool discovery is immediate, but browser operations require internet connectivity and may be blocked by some websites.
+The package is pinned to a specific version for reproducible installs. Upgrade it only after reviewing upstream release notes and testing the new version.
 
-## Usage Examples
+## Bundled skill
 
-### Basic Navigation
-```
-Navigate to https://example.com
-```
+The plugin includes a ZCode skill at:
 
-### Screenshot Capture
-```
-Take a screenshot of https://github.com and save as github-screenshot.png
+```text
+skills/playwright-mcp/SKILL.md
 ```
 
-### PDF Generation
-```
-Generate a PDF from https://news.ycombinator.com and save as hacker-news.pdf
-```
+It gives the agent a recommended browser workflow: navigate, inspect with an accessibility snapshot, interact with accessible elements, verify the resulting state, and report actual outcomes. It also instructs the agent not to silently fall back to a different browser tool when MCP calls fail.
 
-### Form Interaction
-```
-Navigate to https://example.com/login
-Fill the username field with "testuser"
-Fill the password field with "[your-password]"
-Click the login button
-```
+## Suggested smoke test
 
-### Browser Management
-```
-Create a new tab
-Navigate to https://google.com in the new tab
-List all open tabs
-Close the current tab
-```
+In a new ZCode chat, ask the agent to use the Playwright MCP tools to:
 
-## Available Tools
+1. Navigate to `https://example.com`.
+2. Capture a browser snapshot.
+3. Read the page title.
+4. Report the exact tools used and their results.
 
-| Tool Category | Tools |
-|---------------|-------|
-| **Navigation** | `browser_navigate`, `browser_navigate_back`, `browser_tabs` |
-| **Content Capture** | `browser_take_screenshot`, `browser_snapshot`, `browser_pdf_save` |
-| **Interaction** | `browser_click`, `browser_type`, `browser_fill_form`, `browser_select_option`, `browser_hover`, `browser_press_key` |
-| **Advanced** | `browser_evaluate`, `browser_console_messages`, `browser_network_requests`, `browser_wait_for` |
+Do not treat a green status indicator or a tool-discovery list alone as proof of a successful browser operation.
 
-## Security Limitations
+## Repository layout
 
-**Important Security Considerations**
-
-The Playwright MCP plugin provides powerful browser automation capabilities, but it operates with the same security model as other ZCode third-party plugins. Users should be aware of the following:
-
-- **External Process Execution**: The plugin launches an external MCP server process that runs in the background.
-- **Local Execution Trust**: ZCode grants third-party plugins limited trust to execute code locally, similar to other marketplace plugins.
-- **Environment Variables**: The plugin inherits the environment variables from the ZCode Agent session.
-- **Browser Automation Risks**: Playwright provides full browser control, which can be used for potentially dangerous operations if misused.
-- **File System Access**: File and network access limitations may apply depending on system configuration.
-- **Network Access**: The plugin requires internet connectivity for initial browser binary downloads.
-
-**Do not consider this plugin as a secure, sandboxed solution for untrusted web content.** The plugin provides powerful capabilities but should be used with appropriate caution and awareness of the risks associated with browser automation.
-
-## Troubleshooting
-
-### Common Issues
-
-**Browser not starting**
-- Ensure Node.js is installed and accessible
-- Check Playwright browser binaries: `npx playwright install`
-
-**PDF generation fails**
-- Verify file permissions and available disk space
-- Check that the target URL loads properly
-
-**Navigation timeouts**
-- Some websites may block automated access
-- Try different URLs or check network connectivity
-
-**Plugin not found**
-- Verify marketplace path is correctly added to ZCode settings
-- Check that the plugin is properly installed in the marketplace
-
-### Getting Help
-
-- **Playwright Documentation**: https://playwright.dev/
-- **MCP Protocol Information**: https://modelcontextprotocol.io/
-- **ZCode Marketplace Guide**: Refer to ZCode documentation
-
-## Development
-
-### Project Structure
-
-```
+```text
 playwright-browser-market/
 ├── README.md
 ├── .gitignore
@@ -161,37 +82,24 @@ playwright-browser-market/
     └── playwright-mcp/
         ├── .zcode-plugin/
         │   └── plugin.json
-        └── SKILL.md
+        └── skills/
+            └── playwright-mcp/
+                └── SKILL.md
 ```
 
-### Manual Testing
+## Security notes
 
-After installation, test the plugin functionality through ZCode interface:
+- This plugin launches an external MCP server process on the local machine.
+- The server inherits the environment available to the ZCode agent session.
+- Browser automation can interact with websites and local files within the server's configured access boundaries.
+- Do not enter secrets into untrusted websites or automate consequential actions without explicit authorization.
+- Review third-party marketplace source code before enabling it.
 
-1. **Tool Discovery**: Check that Playwright MCP tools appear in ZCode
-2. **Browser Operations**: Try basic commands like taking screenshots
-3. **PDF Generation**: Test PDF creation capabilities
+This repository is an independent ZCode marketplace integration. It uses Microsoft's official `@playwright/mcp` package; the upstream package's license is separate from this marketplace wrapper. This repository currently has no standalone license.
 
-**Note**: Some websites may block automated access. Test with multiple URLs if issues occur.
+## References
 
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Test your changes
-4. Submit a pull request
-
-## License
-
-This repository currently has no license. This is an independent ZCode marketplace integration that uses Microsoft's official `@playwright/mcp` package. Upstream package licensing is separate from this independent marketplace wrapper.
-
-## Support
-
-For issues and questions:
-- Create an issue in this repository
-- Check the troubleshooting section above
-- Refer to the official Playwright documentation
-
---- 
-
-**Note**: This marketplace is designed for ZCode with MCP support. Ensure your ZCode installation supports MCP protocol for full functionality.
+- [Microsoft Playwright MCP](https://github.com/microsoft/playwright-mcp)
+- [Playwright MCP on npm](https://www.npmjs.com/package/@playwright/mcp)
+- [ZCode plugin documentation](https://www.zcode.network/en/docs/plugin/)
+- [ZCode skill documentation](https://www.zcode.network/en/docs/skill/)
